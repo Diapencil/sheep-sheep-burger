@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ea9e2b0870e2014088880a5ac7ab508, type: 3}
   m_Name: Dujjon Burger
   m_EditorClassIdentifier: Assembly-CSharp::SheepSheepBurger.Core.OrderData
-  id: 5
+  id: 9
   recipe: {fileID: 11400000, guid: 4f3151a7b6bf9f44589abb46774d8384, type: 2}
   dialogue: {fileID: 11400000, guid: 981735c691fc1e84ab50445e3e219f12, type: 2}

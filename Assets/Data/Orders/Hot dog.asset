@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ea9e2b0870e2014088880a5ac7ab508, type: 3}
   m_Name: Hot Dog
   m_EditorClassIdentifier: Assembly-CSharp::SheepSheepBurger.Core.OrderData
-  id: 5
+  id: 8
   recipe: {fileID: 11400000, guid: 7bf00ca77f3f14348bf3a82b5674fe37, type: 2}
   dialogue: {fileID: 11400000, guid: dd6a7e4f23ae3da4cb3c6bdc8cd0c015, type: 2}
