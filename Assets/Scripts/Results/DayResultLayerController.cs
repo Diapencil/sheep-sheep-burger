@@ -173,7 +173,8 @@ namespace SheepSheepBurger.Results
                     SetVisible(false);
                 }
 
-                if (showCompletedCurrentDayOnStart && dayProgress != null && dayProgress.IsCurrentDayComplete)
+                if (showCompletedCurrentDayOnStart && SceneManager.GetActiveScene().name != "StartScene"
+                    && dayProgress != null && dayProgress.IsCurrentDayComplete)
                 {
                     Open(dayProgress.DayState);
                 }
@@ -361,6 +362,7 @@ namespace SheepSheepBurger.Results
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode loadSceneMode)
         {
+            if (scene.name == "StartScene") SetVisible(false);
             SubscribeToDayProgress();
         }
 

@@ -2,7 +2,8 @@ using System;
 using SheepSheepBurger.SceneFlow;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using SheepSheepBurger.Core;
+using SheepSheepBurger.Counter;
 using UnityEngine.UI;
 
 namespace SheepSheepBurger.Start
@@ -25,6 +26,7 @@ namespace SheepSheepBurger.Start
         [SerializeField] private TMP_Text startButtonText;
 
         private bool isLoading;
+        private StartGameDialog dialog;
 
         public string CounterSceneName => counterSceneName;
 
@@ -78,7 +80,7 @@ namespace SheepSheepBurger.Start
 
         public void StartGame()
         {
-            if (isLoading)
+            if (isLoading || dialog?.IsOpen == true)
             {
                 return;
             }
@@ -97,7 +99,36 @@ namespace SheepSheepBurger.Start
                 return;
             }
 
+            GameManager manager = GameManager.GetOrCreate();
+            if (!manager.HasSavedGame)
+            {
+                EnterCounter();
+                return;
+            }
+
+            dialog ??= new StartGameDialog(startButton, startButtonText.font, EnterCounter, StartOver);
+            dialog.ShowChoices(manager.State.currentDay);
+        }
+
+        private void StartOver()
+        {
+            if (isLoading) return;
+            if (!GameManager.GetOrCreate().TryStartNewGame())
+            {
+                dialog.ShowSaveError();
+                return;
+            }
+
+            CounterSceneSession.ClearOrder();
+            DayProgressRuntime.GetOrCreate();
+            EnterCounter();
+        }
+
+        private void EnterCounter()
+        {
+            if (isLoading) return;
             isLoading = true;
+            dialog?.Close();
             if (startButton != null)
             {
                 startButton.interactable = false;

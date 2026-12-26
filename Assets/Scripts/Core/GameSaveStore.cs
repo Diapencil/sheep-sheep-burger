@@ -56,10 +56,12 @@ namespace SheepSheepBurger.Core
 
                 if (File.Exists(SavePath))
                 {
-                    File.Delete(SavePath);
+                    File.Replace(temporaryPath, SavePath, null);
                 }
-
-                File.Move(temporaryPath, SavePath);
+                else
+                {
+                    File.Move(temporaryPath, SavePath);
+                }
                 return true;
             }
             catch (Exception exception)

@@ -154,6 +154,7 @@ namespace SheepSheepBurger.Settings
             }
 
             SetVisible(false);
+            SheepSheepBurger.Core.GameManager.SaveCurrentGame();
             SceneTransitionManager.LoadSceneFade(startSceneName);
         }
 

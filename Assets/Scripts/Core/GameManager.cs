@@ -21,6 +21,7 @@ namespace SheepSheepBurger.Core
         private bool initialized;
 
         public GameState State => state;
+        public bool HasSavedGame { get; private set; }
 
         /// <summary>
         /// 어느 씬에서 플레이를 시작하든 GameState가 반드시 하나 존재하도록 보장한다.
@@ -108,6 +109,7 @@ namespace SheepSheepBurger.Core
             if (loadSavedStateOnStart && GameSaveStore.TryLoad(out GameState savedState))
             {
                 state = savedState;
+                HasSavedGame = true;
             }
         }
 
@@ -153,8 +155,32 @@ namespace SheepSheepBurger.Core
         {
             if (Application.isPlaying && autoSave)
             {
-                GameSaveStore.TrySave(state);
+                // The day result layer creates this manager even before the first game.
+                if (!HasSavedGame && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "StartScene")
+                {
+                    return;
+                }
+
+                if (GameSaveStore.TrySave(state))
+                {
+                    HasSavedGame = true;
+                }
             }
+        }
+
+        public bool TryStartNewGame()
+        {
+            var fresh = new GameState();
+            fresh.EnsureRuntimeCollections();
+            if (!autoSave || !GameSaveStore.TrySave(fresh))
+            {
+                return false;
+            }
+
+            state = fresh;
+            HasSavedGame = true;
+            FirstCookingTutorial.ResetCompletionForDevelopment();
+            return true;
         }
 
         public static void SaveCurrentGame()
@@ -166,6 +192,7 @@ namespace SheepSheepBurger.Core
         private void DeleteSaveAndResetState()
         {
             GameSaveStore.Delete();
+            HasSavedGame = false;
             state = new GameState();
             state.EnsureRuntimeCollections();
         }

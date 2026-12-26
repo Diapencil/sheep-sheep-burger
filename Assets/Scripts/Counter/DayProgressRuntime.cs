@@ -52,11 +52,12 @@ namespace SheepSheepBurger.Counter
 
         private void Initialize()
         {
-            if (GameState != null && DayState != null) return;
+            var current = GameManager.GetOrCreate().State;
+            if (GameState == current && DayState != null) return;
 
             // 상점(GameManager)과 같은 GameState 인스턴스를 공유해야 한다.
             // 따로 new GameState()를 만들면 카운터 매출이 상점 보유 금액에 반영되지 않는다.
-            GameState = GameManager.GetOrCreate().State;
+            GameState = current;
             GameState.EnsureRuntimeCollections();
             DayState = GameState.GetOrCreateCurrentDayState();
         }
@@ -103,10 +104,7 @@ namespace SheepSheepBurger.Counter
 
         private void RefreshStateReferences()
         {
-            if (GameState == null)
-            {
-                GameState = GameManager.GetOrCreate().State;
-            }
+            GameState = GameManager.GetOrCreate().State;
 
             GameState.EnsureRuntimeCollections();
             DayState = GameState.GetOrCreateCurrentDayState();
