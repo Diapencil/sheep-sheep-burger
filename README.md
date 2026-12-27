@@ -1,4 +1,4 @@
-# SheepSheep Burger (쉽쉽버거)
+# SheepSheepBurger (쉽쉽버거)
 
 > "햄버거에는 햄이 들어가지 않는다는 사실을 알고 있나요?"
 
